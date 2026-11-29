@@ -36,7 +36,7 @@ return {
       },
       ["<C-v>"] = { "cancel", "fallback" },
       ["<C-e>"] = { "show", "show_documentation", "hide_documentation", "fallback" },
-      ["<Tab>"] = { "select_and_accept", "fallback" },
+      ["<C-Enter>"] = { "select_and_accept", "fallback" },
       ["<C-z>"] = { "select_prev", "fallback" },
       ["<C-x>"] = { "select_next", "fallback" },
     },
