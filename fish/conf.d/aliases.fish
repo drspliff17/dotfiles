@@ -32,8 +32,6 @@ alias olog="cat ~/.config/omusic/omusic.log | less"
 #TEST: mini editor thing i was making, then forgot about lmao
 alias oe="oe --keymap /home/drspliff/dev/Odin/oe/keybindings.conf"
 
-alias otv="otv_d"
-
 alias ou="omusic -u"
 alias om="omake"
 
