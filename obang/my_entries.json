@@ -1,0 +1,75 @@
+[
+  {
+    "name": "WatchSeries",
+    "domain": "https://ww8.watchseriesfree.co",
+    "snap_domain": "https://ww8.watchseriesfree.co",
+    "trigger": "w",
+    "triggers": [
+      "w"
+    ],
+    "template": "https://ww8.watchseriesfree.co/search/?q={{{s}}}",
+    "category": "Entertainment",
+    "subcategory": "",
+    "format": [
+      "url_encode_placeholder",
+      "url_encode_space_to_plus"
+    ]
+  },
+  {
+    "name": "TheMovieDB.org On-Air",
+    "domain": "www.themoviedb.org/tv/on-the-air",
+    "trigger": "tmdbtv",
+    "triggers": [
+      "tmtv"
+    ],
+    "template": "https://www.themoviedb.org/tv/on-the-air",
+    "category": "Entertainment",
+    "subcategory": "Movies",
+    "format": []
+  },
+  {
+    "name": "Hyprland Wiki",
+    "trigger": "hw",
+    "triggers": [
+      "hyprwiki"
+    ],
+    "template": "http://127.0.0.1:8765/r/hyprland?q={{{s}}}",
+    "category": "Technology",
+    "subcategory": "Documentation",
+    "format": [
+      "url_encode_placeholder",
+      "url_encode_space_to_plus"
+    ]
+  },
+  {
+    "name": "Hyprland Wiki (Versioned)",
+    "trigger": "hwv",
+    "triggers": [
+      "hyprver"
+    ],
+    "template": "http://127.0.0.1:8765/r/hyprland?versioned=1&q={{{s}}}",
+    "category": "Technology",
+    "subcategory": "Documentation",
+    "format": [
+      "url_encode_placeholder",
+      "url_encode_space_to_plus"
+    ]
+  },
+  {
+    "name": "SteamRip",
+    "domain": "www.steamrip.com",
+    "snap_domain": "www.steamrip.com",
+    "trigger": "sr",
+    "triggers": [
+      "steamrip"
+    ],
+    "template": "https://www.steamrip.com/?s={{{s}}}",
+    "category": "Entertainment",
+    "subcategory": "",
+    "format": [
+      "url_encode_placeholder",
+      "url_encode_space_to_plus",
+      "open_base_path"
+    ]
+  }
+]

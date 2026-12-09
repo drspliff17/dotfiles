@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Wikipedia",
+    "trigger": "wikipedia",
+    "template": "https://wikipedia.org/w/index.php?search={{{s}}}",
+    "triggers": [
+      "wiki"
+    ]
+  },
+  {
+    "name": "GitHub User",
+    "trigger": "ghu",
+    "template": "https://github.com/{{{s}}}/"
+  },
+  {
+    "name": "Kitty Documentation",
+    "domain": "sw.kovidgoyal.net",
+    "snap_domain": "sw.kovidgoyal.net/kitty/",
+    "trigger": "kitty",
+    "template": "https://sw.kovidgoyal.net/kitty/search/?q={{{s}}}",
+    "category": "Technology",
+    "subcategory": "Documentation",
+    "format": [
+      "url_encode_placeholder",
+      "url_encode_space_to_plus",
+      "open_snap_domain"
+    ]
+  },
+  {
+    "name": "Learn X in Y minutes",
+    "domain": "learnxinyminutes.com",
+    "template": "https://learnxinyminutes.com/{{{s}}}/",
+    "trigger": "learnxiny",
+    "triggers": [
+      "xy"
+    ],
+  }
+]

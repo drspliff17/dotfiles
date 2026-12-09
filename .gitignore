@@ -68,7 +68,7 @@ kitty.conf.bak
 !nvim/lua/**
 !nvim/init.lua
 #
-!obang/config.json
+!obang/**
 #
 !omake/**
 omake/templates/bash_arg
