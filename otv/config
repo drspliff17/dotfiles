@@ -1,0 +1,12 @@
+daemon_address = 127.0.0.1
+http_address = 127.0.0.1
+
+daemon_port = 23687
+http_port = 8081
+
+tmdb_bearer_file = /home/drspliff/dev/data/env/.tmdb.env
+enable_warnings = true
+
+font_filepath = /home/drspliff/.local/share/fonts/FiraCode/FiraCodeNerdFont-Bold.ttf
+font_topbar_size = 20
+font_topbar_spacing = 1

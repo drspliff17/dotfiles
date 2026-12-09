@@ -7,12 +7,15 @@
 
 !ashell/**
 #
+!bangd/**
+#
 !bash/**
 bash/temp
 bash/state
 
 bash/scripts/moshictl.sh
 bash/scripts/plist.sh
+bash/scripts/ffmpeg_convert_mp4_to_png.sh
 #
 !cmus/**
 cmus/playlists/
@@ -45,8 +48,11 @@ hypr/misc
 hypr/hyprlock.conf
 hypr/modules/hyprland_colors.lua
 hypr/layout_saved_state
+hypr/hyprtoolkit.conf
 
 !hyprbind/**
+
+!ic10xml/**
 
 #
 !keyd/**
@@ -62,10 +68,22 @@ kitty.conf.bak
 !nvim/lua/**
 !nvim/init.lua
 #
+!obang/config.json
+#
 !omake/**
+omake/templates/bash_arg
+omake/templates/test
 #
 !omusic/**
 omusic/omusic.log
+#
+!oplayer/config.json
+
+!otv/**
+otv/config.json
+otv/gui_config.json
+#
+!oshell/**
 #
 !otimer/**
 #
@@ -74,6 +92,9 @@ omusic/omusic.log
 !systemd/**
 systemd/user/graphical-session.target.wants/*
 systemd/user/default.target.wants
+systemd/user/bpud.service
+#
+!themectl/**
 #
 !quickshell/**
 quickshell/data/log
@@ -89,6 +110,7 @@ wofi/state
 !waypaper/keybindings.ini
 #
 !wal/**
+wal/templates/hyprtoolkit.conf
 #
 !waybar/**
 # wk-kbptr
