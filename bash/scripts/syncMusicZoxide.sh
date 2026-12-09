@@ -6,7 +6,7 @@ source "$LIB_NOTFIY" >/dev/null || {
 
 VERBOSE=0
 [[ "$1" = "-v" ]] && VERBOSE=1
-ROOT="$HOME/Music/Songs"
+ROOT="/storage/Music/Songs"
 ls "$ROOT" | while read line; do
   zoxide query "$line" >/dev/null
   [[ "$?" -eq 1 ]] && {
