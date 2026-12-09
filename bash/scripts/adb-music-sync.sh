@@ -2,7 +2,7 @@
 
 set -u
 
-SOURCE_PATH="$HOME/Music/Songs"
+SOURCE_PATH="/storage/Music/Songs"
 DESTINATION="/sdcard/Music/Songs"
 
 MODE=""
