@@ -5,7 +5,6 @@ local mainMod = "SUPER"
 
 -- My Scripts
 local scr_moveCursor = "~/.config/hypr/scripts/move_cursor.sh"
-local scr_spdCursor = "~/.config/hypr/scripts/change_cursor_speed.sh"
 local scr_swapWallpaper = "~/.config/hypr/scripts/swap_wallpaper.sh"
 local scr_themeSelector = "~/.config/hypr/scripts/theme_selector.sh"
 local scr_todo = "~/.config/bash/todo_tool/todo_main.sh"
@@ -36,7 +35,6 @@ hl.bind(
 )
 
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("kitty"), { description = "Tiled Terminal" })
--- hl.bind("CTRL + RETURN", hl.dsp.exec_cmd("kitty fish -c n"), { description = "Neovim" })
 hl.bind(mainMod .. " + F11", hl.dsp.exec_cmd("hyprlock"), { description = "Hyprlock" })
 
 -- Screenshots
@@ -311,13 +309,13 @@ hl.define_submap("L_Dwindle", function()
 	hl.bind(mainMod .. " + s", function()
 		hl.config({ general = { layout = "scrolling" } })
 		Save_Layout_State()
-		hl.dispatch(hl.dsp.submap("L_Scrolling"))
+		Set_Layout_Submap()
 	end, { description = "Set Scrolling Layout" })
 
 	hl.bind(mainMod .. " + m", function()
 		hl.config({ general = { layout = "monocle" } })
 		Save_Layout_State()
-		hl.dispatch(hl.dsp.submap("L_Monocle"))
+		Set_Layout_Submap()
 	end, { description = "Set Monocle Layout" })
 
 	hl.bind("r", hl.dsp.submap("Resize"), { description = "Submap Resize" })
@@ -351,13 +349,13 @@ hl.define_submap("L_Scrolling", function()
 	hl.bind(mainMod .. " + d", function()
 		hl.config({ general = { layout = "dwindle" } })
 		Save_Layout_State()
-		hl.dispatch(hl.dsp.submap("L_Dwindle"))
+		Set_Layout_Submap()
 	end, { description = "Set Dwindle Layout" })
 
 	hl.bind(mainMod .. " + m", function()
 		hl.config({ general = { layout = "monocle" } })
 		Save_Layout_State()
-		hl.dispatch(hl.dsp.submap("L_Monocle"))
+		Set_Layout_Submap()
 	end, { description = "Set Monocle Layout" })
 
 	hl.bind("r", hl.dsp.submap("Resize"), { description = "Submap Resize" })
@@ -371,13 +369,13 @@ hl.define_submap("L_Monocle", function()
 	hl.bind(mainMod .. " + d", function()
 		hl.config({ general = { layout = "dwindle" } })
 		Save_Layout_State()
-		hl.dispatch(hl.dsp.submap("L_Dwindle"))
+		Set_Layout_Submap()
 	end, { description = "Set Dwindle Layout" })
 
 	hl.bind(mainMod .. " + s", function()
 		hl.config({ general = { layout = "scrolling" } })
 		Save_Layout_State()
-		hl.dispatch(hl.dsp.submap("L_Scrolling"))
+		Set_Layout_Submap()
 	end, { description = "Set Scrolling Layout" })
 
 	hl.bind("SPACE", hl.dsp.submap("reset"), { description = "Submap Reset" })
@@ -525,48 +523,11 @@ hl.define_submap("Open", "reset", function()
 	hl.bind("catchall", hl.dsp.submap("reset"), { description = "Submap Reset" })
 end)
 
-hl.bind(mainMod .. " + g", hl.dsp.exec_cmd("wl-kbptr"), { description = "Activate wl-kbptr" })
-
--- Cursor Mode
--- hl.bind(mainMod .. " + g", hl.dsp.submap("Cursor"), { description = "Submap Cursor" })
--- hl.define_submap("Cursor", function()
--- 	hl.bind("1", hl.dsp.exec_cmd(scr_spdCursor .. " -s 5"), { description = "Set Speed 5" })
--- 	hl.bind("2", hl.dsp.exec_cmd(scr_spdCursor .. " -s 10"), { description = "Set Speed 10" })
--- 	hl.bind("3", hl.dsp.exec_cmd(scr_spdCursor .. " -s 20"), { description = "Set Speed 20" })
---
--- 	hl.bind(
--- 		"CTRL + d",
--- 		hl.dsp.exec_cmd(scr_spdCursor .. " -d 10"),
--- 		{ repeating = true, description = "Decrease Speed 10" }
--- 	)
---
--- 	hl.bind(
--- 		"CTRL + u",
--- 		hl.dsp.exec_cmd(scr_spdCursor .. " -i 10"),
--- 		{ repeating = true, description = "Increase Speed 10" }
--- 	)
---
--- 	hl.bind(
--- 		"g",
--- 		hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/notify_cursor_speed.sh"),
--- 		{ description = "Notify - Cursor Speed" }
--- 	)
---
--- 	hl.bind("CTRL + j", hl.dsp.exec_cmd("wlrctl pointer click left"), { description = "WLRCTL Left Click" })
--- 	hl.bind("CTRL + k", hl.dsp.exec_cmd("wlrctl pointer click right"), { description = "WLRCTL Right Click" })
--- 	hl.bind("CTRL + m", hl.dsp.exec_cmd("wlrctl pointer click middle"), { description = "WLRCTL Middle Click" })
--- 	hl.bind("u", hl.dsp.exec_cmd("wlrctl pointer scroll -20 0"), { description = "WLRCTL Scroll Up" })
--- 	hl.bind("d", hl.dsp.exec_cmd("wlrctl pointer scroll 20 0"), { description = "WLRCTL Scroll Down" })
--- 	hl.bind("v", hl.dsp.exec_cmd("wlrctl pointer scroll 0 -20"), { description = "WLRCTL Scroll Left" })
--- 	hl.bind("b", hl.dsp.exec_cmd("wlrctl pointer scroll 0 20"), { description = "WLRCTL Scroll Right" })
--- 	hl.bind("f", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/wlkbptr.sh"), { description = "Activate wl-kbptr" })
--- 	hl.bind("h", hl.dsp.exec_cmd(scr_moveCursor .. " -1 0"), { repeating = true, description = "Move Cursor Left" })
--- 	hl.bind("j", hl.dsp.exec_cmd(scr_moveCursor .. " 0 1"), { repeating = true, description = "Move Cursor Down" })
--- 	hl.bind("k", hl.dsp.exec_cmd(scr_moveCursor .. " 0 -1"), { repeating = true, description = "Move Cursor Up" })
--- 	hl.bind("l", hl.dsp.exec_cmd(scr_moveCursor .. " 1 0"), { repeating = true, description = "Move Cursor Right" })
---
--- 	hl.bind("SPACE", hl.dsp.submap("reset"), { description = "Submap Reset" })
--- end)
+hl.bind(
+	mainMod .. " + g",
+	hl.dsp.exec_cmd([[ test -z "$(pgrep wl-kbptr)" && wl-kbptr ]]),
+	{ description = "Activate wl-kbptr" }
+)
 
 -- Wallpaper
 hl.bind(mainMod .. " + w", hl.dsp.submap("Wallpaper"), { description = "Submap Wallpaper" })
@@ -674,14 +635,6 @@ hl.define_submap("Leader", function()
 	-- Music Mode
 	hl.bind("m", hl.dsp.submap("Music"), { description = "Submap Music" })
 	hl.define_submap("Music", function()
-		--TODO: Implement a new module into wofi_modes / expand music_selector, need a wrapper for oplayer commands
-		-- Can have QOL such as normalized % instead of the float value required for the actual cmd call
-		-- NOTE: Menu loop broken, spams notifications until cpu says im sad bye. I forgot to break to loop lmao, cba to fix
-		-- hl.bind("c", hl.dsp.exec_cmd("wofi_modes --music-selector menu"), { description = "Music Selector - Menu" })
-
-		hl.bind("n", hl.dsp.exec_cmd("oplayer -c next"), { description = "Oplayer - Play Next" })
-		hl.bind("z", hl.dsp.exec_cmd("oplayer -c prev"), { description = "Oplayer - Play Prev" })
-
 		hl.bind("h", hl.dsp.exec_cmd("oplayer -c sk -10"), { description = "Oplayer - Seek -10s" })
 		hl.bind("l", hl.dsp.exec_cmd("oplayer -c sk +10"), { description = "Oplayer - Seek +10s" })
 		hl.bind("SHIFT + h", hl.dsp.exec_cmd("oplayer -c sk -5"), { description = "Oplayer - Seek -5s" })
